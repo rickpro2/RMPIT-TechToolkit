@@ -55,4 +55,4 @@ RMPIT-TechToolkit
 Run the installer script as Administrator:
 
 ```powershell
-irm https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/Install-RMPIT.ps1 | iex
+irm https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/Launcher/RMPIT-Launcher.ps1 | iex
