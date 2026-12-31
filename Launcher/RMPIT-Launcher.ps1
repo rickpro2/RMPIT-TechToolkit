@@ -235,15 +235,6 @@ function Run-Tron {
 }
 #endregion
 
-#region Testing
-# Time
-# Put's Seconds on time
-function printer {
-Run-RMPITScript "printers.ps1" $ToolsRepo
-}
-
-#endregion
-
 # =====================================================
 # User Interface
 # To add a button, add one line to a section below.
@@ -271,7 +262,6 @@ $Sections = @(
     @{ Title = "Testing"; Buttons = @(
         @{ Text = "Install / Update Tron"; Tip = "Downloads TronScript, or replaces it with a fresh copy.`nDoes not run it."; Click = { Install-Tron } }
         @{ Text = "Run Tron";           Tip = "Runs the TronScript cleanup. Install it first.`nCan take several hours. Asks before it starts."; Click = { Run-Tron } }
-        @{ Text = "Install Printer";    Tip = "Adds a network printer.`nAsks for its IP address, a name and a driver."; Click = { printer } }
     ) }
 )
 
