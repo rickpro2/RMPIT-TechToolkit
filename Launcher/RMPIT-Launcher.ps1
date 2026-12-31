@@ -12,184 +12,6 @@
 Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
-$RMPITTechToolkit                = New-Object system.Windows.Forms.Form
-$RMPITTechToolkit.ClientSize     = New-Object System.Drawing.Point(975,600)
-$RMPITTechToolkit.text           = "Windows 11 Debloat & System Helper By RMPIT LLC v.3.4"
-$RMPITTechToolkit.TopMost        = $false
-$RMPITTechToolkit.icon           = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/favicon.ico"
-
-$logo                            = New-Object system.Windows.Forms.PictureBox
-$logo.width                      = 185
-$logo.height                     = 50
-$logo.location                   = New-Object System.Drawing.Point(42,518)
-$logo.imageLocation              = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/logo.png"
-$logo.SizeMode                   = [System.Windows.Forms.PictureBoxSizeMode]::zoom
-$ActivationPanel                 = New-Object system.Windows.Forms.Panel
-$ActivationPanel.height          = 210
-$ActivationPanel.width           = 300
-$ActivationPanel.location        = New-Object System.Drawing.Point(9,225)
-
-$ActivationLabel                 = New-Object system.Windows.Forms.Label
-$ActivationLabel.text            = "Activation"
-$ActivationLabel.AutoSize        = $true
-$ActivationLabel.width           = 25
-$ActivationLabel.height          = 10
-$ActivationLabel.location        = New-Object System.Drawing.Point(15,11)
-$ActivationLabel.Font            = New-Object System.Drawing.Font('Microsoft Sans Serif',15,[System.Drawing.FontStyle]([System.Drawing.FontStyle]::Bold -bor [System.Drawing.FontStyle]::Underline))
-
-$ActivateWindows1Button          = New-Object system.Windows.Forms.Button
-$ActivateWindows1Button.text     = "Activate Windows 1"
-$ActivateWindows1Button.width    = 148
-$ActivateWindows1Button.height   = 30
-$ActivateWindows1Button.location  = New-Object System.Drawing.Point(12,52)
-$ActivateWindows1Button.Font     = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$ActivateWindows2Button          = New-Object system.Windows.Forms.Button
-$ActivateWindows2Button.text     = "Activate Windows 2"
-$ActivateWindows2Button.width    = 148
-$ActivateWindows2Button.height   = 30
-$ActivateWindows2Button.location  = New-Object System.Drawing.Point(12,92)
-$ActivateWindows2Button.Font     = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$InstallerPanel                  = New-Object system.Windows.Forms.Panel
-$InstallerPanel.height           = 210
-$InstallerPanel.width            = 300
-$InstallerPanel.location         = New-Object System.Drawing.Point(329,225)
-
-$InstallerLabel                  = New-Object system.Windows.Forms.Label
-$InstallerLabel.text             = "Installers"
-$InstallerLabel.AutoSize         = $true
-$InstallerLabel.width            = 25
-$InstallerLabel.height           = 10
-$InstallerLabel.location         = New-Object System.Drawing.Point(15,11)
-$InstallerLabel.Font             = New-Object System.Drawing.Font('Microsoft Sans Serif',15,[System.Drawing.FontStyle]([System.Drawing.FontStyle]::Bold -bor [System.Drawing.FontStyle]::Underline))
-
-$InstallApps1Button              = New-Object system.Windows.Forms.Button
-$InstallApps1Button.text         = "Apps 1"
-$InstallApps1Button.width        = 148
-$InstallApps1Button.height       = 30
-$InstallApps1Button.location     = New-Object System.Drawing.Point(12,52)
-$InstallApps1Button.Font         = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$InstallApps2Button              = New-Object system.Windows.Forms.Button
-$InstallApps2Button.text         = "Apps 2"
-$InstallApps2Button.width        = 148
-$InstallApps2Button.height       = 30
-$InstallApps2Button.visible      = $false
-$InstallApps2Button.enabled      = $false
-$InstallApps2Button.location     = New-Object System.Drawing.Point(12,92)
-$InstallApps2Button.Font         = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$ToolsPanel                      = New-Object system.Windows.Forms.Panel
-$ToolsPanel.height               = 210
-$ToolsPanel.width                = 300
-$ToolsPanel.location             = New-Object System.Drawing.Point(653,225)
-
-$ToolsLabel                      = New-Object system.Windows.Forms.Label
-$ToolsLabel.text                 = "Tools"
-$ToolsLabel.AutoSize             = $true
-$ToolsLabel.width                = 25
-$ToolsLabel.height               = 10
-$ToolsLabel.location             = New-Object System.Drawing.Point(15,11)
-$ToolsLabel.Font                 = New-Object System.Drawing.Font('Microsoft Sans Serif',15,[System.Drawing.FontStyle]([System.Drawing.FontStyle]::Bold -bor [System.Drawing.FontStyle]::Underline))
-
-$CTWTButton                      = New-Object system.Windows.Forms.Button
-$CTWTButton.text                 = "Chris Titus Windows Tool"
-$CTWTButton.width                = 148
-$CTWTButton.height               = 30
-$CTWTButton.location             = New-Object System.Drawing.Point(12,52)
-$CTWTButton.Font                 = New-Object System.Drawing.Font('Microsoft Sans Serif',8)
-
-$TestingPanel                    = New-Object system.Windows.Forms.Panel
-$TestingPanel.height             = 172
-$TestingPanel.width              = 300
-$TestingPanel.location           = New-Object System.Drawing.Point(653,28)
-
-$Label1                          = New-Object system.Windows.Forms.Label
-$Label1.text                     = "Testing"
-$Label1.AutoSize                 = $true
-$Label1.width                    = 25
-$Label1.height                   = 10
-$Label1.location                 = New-Object System.Drawing.Point(15,17)
-$Label1.Font                     = New-Object System.Drawing.Font('Microsoft Sans Serif',15,[System.Drawing.FontStyle]([System.Drawing.FontStyle]::Bold -bor [System.Drawing.FontStyle]::Underline))
-
-$ActivateOfficeButton            = New-Object system.Windows.Forms.Button
-$ActivateOfficeButton.text       = "Activate Microsoft Office"
-$ActivateOfficeButton.width      = 148
-$ActivateOfficeButton.height     = 30
-$ActivateOfficeButton.location   = New-Object System.Drawing.Point(12,133)
-$ActivateOfficeButton.Font       = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$tor                             = New-Object system.Windows.Forms.Button
-$tor.text                        = "The Onion Browser"
-$tor.width                       = 148
-$tor.height                      = 30
-$tor.location                    = New-Object System.Drawing.Point(12,171)
-$tor.Font                        = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$Panel3                          = New-Object system.Windows.Forms.Panel
-$Panel3.height                   = 172
-$Panel3.width                    = 300
-$Panel3.location                 = New-Object System.Drawing.Point(11,28)
-
-$Label2                          = New-Object system.Windows.Forms.Label
-$Label2.text                     = "Advance Users Only"
-$Label2.AutoSize                 = $true
-$Label2.width                    = 25
-$Label2.height                   = 10
-$Label2.location                 = New-Object System.Drawing.Point(13,14)
-$Label2.Font                     = New-Object System.Drawing.Font('Microsoft Sans Serif',15,[System.Drawing.FontStyle]([System.Drawing.FontStyle]::Bold -bor [System.Drawing.FontStyle]::Underline))
-$Label2.ForeColor                = [System.Drawing.ColorTranslator]::FromHtml("#d0021b")
-
-$SystemMaintenance               = New-Object system.Windows.Forms.Button
-$SystemMaintenance.text          = "System Maintenance"
-$SystemMaintenance.width         = 148
-$SystemMaintenance.height        = 30
-$SystemMaintenance.location      = New-Object System.Drawing.Point(12,97)
-$SystemMaintenance.Font          = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$Button1                         = New-Object system.Windows.Forms.Button
-$Button1.text                    = "Apps 3"
-$Button1.width                   = 148
-$Button1.height                  = 30
-$Button1.location                = New-Object System.Drawing.Point(12,131)
-$Button1.Font                    = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$Button2                         = New-Object system.Windows.Forms.Button
-$Button2.text                    = "Time & Auto Arrange"
-$Button2.width                   = 148
-$Button2.height                  = 30
-$Button2.location                = New-Object System.Drawing.Point(12,142)
-$Button2.Font                    = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$InstallTron                     = New-Object system.Windows.Forms.Button
-$InstallTron.text                = "Install / Update Tron"
-$InstallTron.width               = 148
-$InstallTron.height              = 30
-$InstallTron.location            = New-Object System.Drawing.Point(19,85)
-$InstallTron.Font                = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$RunTron                         = New-Object system.Windows.Forms.Button
-$RunTron.text                    = "Run Tron"
-$RunTron.width                   = 148
-$RunTron.height                  = 30
-$RunTron.location                = New-Object System.Drawing.Point(19,126)
-$RunTron.Font                    = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$Button3                         = New-Object system.Windows.Forms.Button
-$Button3.text                    = "Install Printer"
-$Button3.width                   = 148
-$Button3.height                  = 30
-$Button3.location                = New-Object System.Drawing.Point(123,27)
-$Button3.Font                    = New-Object System.Drawing.Font('Microsoft Sans Serif',10)
-
-$RMPITTechToolkit.controls.AddRange(@($logo,$ActivationPanel,$InstallerPanel,$ToolsPanel,$TestingPanel,$Panel3))
-$ActivationPanel.controls.AddRange(@($ActivationLabel,$ActivateWindows1Button,$ActivateWindows2Button,$ActivateOfficeButton))
-$InstallerPanel.controls.AddRange(@($InstallerLabel,$InstallApps1Button,$InstallApps2Button,$tor,$Button1))
-$ToolsPanel.controls.AddRange(@($ToolsLabel,$CTWTButton,$SystemMaintenance,$Button2))
-$TestingPanel.controls.AddRange(@($Label1,$InstallTron,$RunTron,$Button3))
-$Panel3.controls.AddRange(@($Label2))
-
 # =====================================================
 # RMPIT Toolkit Script Runner
 # Supports PS1 / BAT / CMD / EXE
@@ -422,21 +244,161 @@ Run-RMPITScript "printers.ps1" $ToolsRepo
 
 #endregion
 
+# =====================================================
+# User Interface
+# To add a button, add one line to a section below.
+# Sizes and positions are worked out automatically.
+# =====================================================
 
-$ActivateWindows1Button.Add_Click({ ActivateWindows1 })
-$ActivateWindows2Button.Add_Click({ ActivateWindows2 })
-$InstallApps1Button.Add_Click({ apps1 })
-$InstallApps2Button.Add_Click({ apps2 })
-$CTWTButton.Add_Click({ CTWT })
-$ActivateOfficeButton.Add_Click({ ActivateOffice })
-$tor.Add_Click({ OnionBrowser })
-$SystemMaintenance.Add_Click({ SystemMaintenance })
-$Button1.Add_Click({ apps3 })
-$Button2.Add_Click({ time })
-$InstallTron.Add_Click({ Install-Tron })
-$RunTron.Add_Click({ Run-Tron })
-$Button3.Add_Click({ printer })
+$Sections = @(
+    @{ Title = "Activation"; Buttons = @(
+        @{ Text = "Activate Windows 1"; Tip = "Activate Windows (downloads the latest version)"; Click = { ActivateWindows1 } }
+        @{ Text = "Activate Windows 2"; Tip = "Activate Windows (uses a fixed version)"; Click = { ActivateWindows2 } }
+        @{ Text = "Activate Office";    Tip = "Activate Microsoft Office"; Click = { ActivateOffice } }
+    ) }
+    @{ Title = "Installers"; Buttons = @(
+        @{ Text = "Apps 1";             Tip = "Full app bundle: Chrome, VLC, 7-Zip, Zoom, Acrobat Reader, Office and more"; Click = { apps1 } }
+        # @{ Text = "Apps 2";           Tip = "Extended app bundle"; Click = { apps2 } }
+        @{ Text = "Apps 3";             Tip = "Basic apps: Chrome, WinRAR, VLC, Zoom, Acrobat Reader and Office"; Click = { apps3 } }
+        @{ Text = "Tor Browser";        Tip = "Install The Onion Browser for all users"; Click = { OnionBrowser } }
+    ) }
+    @{ Title = "Tools"; Buttons = @(
+        @{ Text = "Chris Titus Tool";   Tip = "Open the Chris Titus Windows Tool"; Click = { CTWT } }
+        @{ Text = "System Maintenance"; Tip = "Restore point, disk clean-up, temp files, recycle bin and network reset"; Click = { SystemMaintenance } }
+        @{ Text = "Time && Auto Arrange"; Tip = "Show seconds on the clock and auto arrange desktop icons"; Click = { time } }
+    ) }
+    @{ Title = "Testing"; Buttons = @(
+        @{ Text = "Install / Update Tron"; Tip = "Download or update TronScript"; Click = { Install-Tron } }
+        @{ Text = "Run Tron";           Tip = "Run TronScript (can take several hours)"; Click = { Run-Tron } }
+        @{ Text = "Install Printer";    Tip = "Add a network printer by IP address"; Click = { printer } }
+    ) }
+)
 
+# Layout, in pixels
+$Margin       = 24
+$HeaderHeight = 88
+$CardWidth    = 226
+$CardPadding  = 16
+$TitleHeight  = 60
+$ButtonHeight = 40
+$ButtonGap    = 10
+$FooterHeight = 34
 
+# Colors, taken from the RMPIT logo
+$Blue       = [System.Drawing.ColorTranslator]::FromHtml("#265CFF")
+$BlueHover  = [System.Drawing.ColorTranslator]::FromHtml("#1846D2")
+$BlueDown   = [System.Drawing.ColorTranslator]::FromHtml("#1238AB")
+$Orange     = [System.Drawing.ColorTranslator]::FromHtml("#FFA64D")
+$Background = [System.Drawing.ColorTranslator]::FromHtml("#EEF1F7")
+$TextDark   = [System.Drawing.ColorTranslator]::FromHtml("#1B2440")
+$TextMuted  = [System.Drawing.ColorTranslator]::FromHtml("#5C667F")
+$Red        = [System.Drawing.ColorTranslator]::FromHtml("#C01425")
+$White      = [System.Drawing.Color]::White
+
+function New-UIFont($Size, $Style = "Regular") {
+    New-Object System.Drawing.Font("Segoe UI", $Size, [System.Drawing.FontStyle]$Style, [System.Drawing.GraphicsUnit]::Pixel)
+}
+
+function New-UILabel($Text, $X, $Y, $Width, $Height, $Font, $Color, $Align) {
+    $label           = New-Object System.Windows.Forms.Label
+    $label.Text      = $Text
+    $label.Location  = New-Object System.Drawing.Point($X, $Y)
+    $label.Size      = New-Object System.Drawing.Size($Width, $Height)
+    $label.Font      = $Font
+    $label.ForeColor = $Color
+    $label.TextAlign = [System.Drawing.ContentAlignment]$Align
+    $label
+}
+
+function New-UIPanel($X, $Y, $Width, $Height, $Color) {
+    $panel           = New-Object System.Windows.Forms.Panel
+    $panel.Location  = New-Object System.Drawing.Point($X, $Y)
+    $panel.Size      = New-Object System.Drawing.Size($Width, $Height)
+    $panel.BackColor = $Color
+    $panel
+}
+
+# Every card is as tall as the section with the most buttons
+$MaxButtons = ($Sections | ForEach-Object { $_.Buttons.Count } | Measure-Object -Maximum).Maximum
+$CardHeight = $TitleHeight + ($MaxButtons * ($ButtonHeight + $ButtonGap)) - $ButtonGap + $CardPadding
+$FormWidth  = $Margin + ($Sections.Count * ($CardWidth + $Margin))
+$FormHeight = $HeaderHeight + $Margin + $CardHeight + $FooterHeight
+
+$RMPITTechToolkit                 = New-Object System.Windows.Forms.Form
+$RMPITTechToolkit.Text            = "RMPIT Tech Toolkit"
+$RMPITTechToolkit.AutoScaleMode   = "None"
+$RMPITTechToolkit.ClientSize      = New-Object System.Drawing.Size($FormWidth, $FormHeight)
+$RMPITTechToolkit.FormBorderStyle = "FixedSingle"
+$RMPITTechToolkit.MaximizeBox     = $false
+$RMPITTechToolkit.StartPosition   = "CenterScreen"
+$RMPITTechToolkit.BackColor       = $Background
+
+# The window still opens if the icon can't be downloaded
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $iconBytes  = (New-Object System.Net.WebClient).DownloadData("https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/favicon.ico")
+    $iconStream = New-Object System.IO.MemoryStream(,$iconBytes)
+    $RMPITTechToolkit.Icon = New-Object System.Drawing.Icon($iconStream)
+}
+catch { }
+
+# Header
+$Header              = New-UIPanel 0 0 $FormWidth $HeaderHeight $White
+$logo                = New-Object System.Windows.Forms.PictureBox
+$logo.Location       = New-Object System.Drawing.Point(($Margin - 8), 18)
+$logo.Size           = New-Object System.Drawing.Size(208, 52)
+$logo.SizeMode       = [System.Windows.Forms.PictureBoxSizeMode]::Zoom
+$logo.ImageLocation  = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/logo.png"
+$HeaderTextX         = $Margin + $CardWidth + $Margin
+$HeaderTitle         = New-UILabel "Tech Toolkit" $HeaderTextX 16 400 32 (New-UIFont 24 "Bold") $TextDark "MiddleLeft"
+$HeaderSubtitle      = New-UILabel "Windows 11 Debloat && System Helper" $HeaderTextX 48 400 22 (New-UIFont 14) $TextMuted "MiddleLeft"
+$AdvancedLabel       = New-UILabel "Advanced users only" ($FormWidth - $Margin - 200) 18 200 52 (New-UIFont 14 "Bold") $Red "MiddleRight"
+$HeaderLine          = New-UIPanel 0 ($HeaderHeight - 3) $FormWidth 3 $Orange
+$Header.Controls.AddRange(@($logo, $HeaderTitle, $HeaderSubtitle, $AdvancedLabel, $HeaderLine))
+$RMPITTechToolkit.Controls.Add($Header)
+
+# Section cards
+$ToolTip     = New-Object System.Windows.Forms.ToolTip
+$TitleFont   = New-UIFont 18 "Bold"
+$ButtonFont  = New-UIFont 14
+$ButtonWidth = $CardWidth - (2 * $CardPadding)
+$CardX       = $Margin
+
+foreach ($Section in $Sections) {
+
+    $Card = New-UIPanel $CardX ($HeaderHeight + $Margin) $CardWidth $CardHeight $White
+    $Card.Controls.Add((New-UIPanel 0 0 $CardWidth 4 $Blue))
+    $Card.Controls.Add((New-UILabel $Section.Title ($CardPadding - 3) 14 $ButtonWidth 32 $TitleFont $TextDark "MiddleLeft"))
+
+    $ButtonY = $TitleHeight
+    foreach ($Item in $Section.Buttons) {
+        $Button           = New-Object System.Windows.Forms.Button
+        $Button.Text      = $Item.Text
+        $Button.Location  = New-Object System.Drawing.Point($CardPadding, $ButtonY)
+        $Button.Size      = New-Object System.Drawing.Size($ButtonWidth, $ButtonHeight)
+        $Button.Font      = $ButtonFont
+        $Button.BackColor = $Blue
+        $Button.ForeColor = $White
+        $Button.FlatStyle = "Flat"
+        $Button.Cursor    = [System.Windows.Forms.Cursors]::Hand
+        $Button.FlatAppearance.BorderSize         = 0
+        $Button.FlatAppearance.MouseOverBackColor = $BlueHover
+        $Button.FlatAppearance.MouseDownBackColor = $BlueDown
+        $Button.Add_Click($Item.Click)
+        $ToolTip.SetToolTip($Button, $Item.Tip)
+        $Card.Controls.Add($Button)
+        $ButtonY += $ButtonHeight + $ButtonGap
+    }
+
+    $RMPITTechToolkit.Controls.Add($Card)
+    $CardX += $CardWidth + $Margin
+}
+
+# Footer
+$Footer = New-UILabel "RMPIT LLC  |  v3.4" $Margin ($FormHeight - $FooterHeight) ($FormWidth - (2 * $Margin)) $FooterHeight (New-UIFont 12) $TextMuted "MiddleRight"
+$RMPITTechToolkit.Controls.Add($Footer)
+
+# Start with no button selected, so Enter does not run one by accident
+$RMPITTechToolkit.ActiveControl = $Footer
 
 [void]$RMPITTechToolkit.ShowDialog()
