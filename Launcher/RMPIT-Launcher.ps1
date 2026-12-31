@@ -13,6 +13,35 @@ Add-Type -AssemblyName System.Windows.Forms
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 # =====================================================
+# Version and Update Check
+# For each release, change this number, version.txt and CHANGELOG.md.
+# =====================================================
+
+$ToolkitVersion = "4.0.0"
+$ToolkitRoot    = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main"
+
+# If GitHub has a newer version, open that one instead of this copy.
+# RMPIT_UPDATED makes sure this happens only once.
+if (-not $env:RMPIT_UPDATED) {
+    $NewLauncher = $null
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+        $LatestVersion = "$(Invoke-RestMethod "$ToolkitRoot/version.txt" -UseBasicParsing -TimeoutSec 5)".Trim()
+        if ([version]$LatestVersion -gt [version]$ToolkitVersion) {
+            Write-Host "Updating RMPIT Tech Toolkit from v$ToolkitVersion to v$LatestVersion..."
+            $NewLauncher = Invoke-RestMethod "$ToolkitRoot/Launcher/RMPIT-Launcher.ps1" -UseBasicParsing -TimeoutSec 15
+        }
+    }
+    catch { }   # No internet or no version file: keep using this copy
+
+    if ($NewLauncher) {
+        $env:RMPIT_UPDATED = "1"
+        Invoke-Expression $NewLauncher
+        return
+    }
+}
+
+# =====================================================
 # RMPIT Toolkit Script Runner
 # Supports PS1 / BAT / CMD / EXE
 # Auto Admin Elevation + Auto Cleanup
@@ -217,7 +246,7 @@ $Sections = @(
         @{ Text = "Apps 1";             Tip = "Installs the full set of apps:`nChrome, VLC, 7-Zip, Notepad++, Zoom, Acrobat Reader, Office,`nWinget-AutoUpdate, WiGUI, Open-Shell, RustDesk, WinRAR,`nTelegram, Surfshark, AllDup and Rufus."; Click = { apps1 } }
         # @{ Text = "Apps 2";           Tip = "Extended app bundle"; Click = { apps2 } }
         @{ Text = "Apps 3";             Tip = "Installs the basic apps only:`nChrome, WinRAR, VLC, Zoom, Acrobat Reader and Office."; Click = { apps3 } }
-        @{ Text = "Tor Browser";        Tip = "Installs Tor Browser for all users`nand adds a desktop shortcut."; Click = { OnionBrowser } }
+        @{ Text = "Tor Browser";        Tip = "Installs or updates Tor Browser for all users`nand adds a desktop shortcut."; Click = { OnionBrowser } }
     ) }
     @{ Title = "Tools"; Buttons = @(
         @{ Text = "PC Info Report";     Tip = "Saves this PC's model, serial number, Windows version,`nactivation, memory, drive health and network details to a file.`nChanges nothing on the PC."; Click = { PCInfo } }
@@ -227,7 +256,7 @@ $Sections = @(
         @{ Text = "Time && Auto Arrange"; Tip = "Shows seconds on the taskbar clock`nand auto arranges the desktop icons.`nRestarts Explorer, so the screen may flicker."; Click = { time } }
     ) }
     @{ Title = "Testing"; Buttons = @(
-        @{ Text = "Install / Update Tron"; Tip = "Downloads the newest TronScript from its official site (about 430 MB).`nDoes not run it."; Click = { Install-Tron } }
+        @{ Text = "Install / Update Tron"; Tip = "Installs the newest TronScript from its official site (about 430 MB).`nSkips the download if you already have it.`nDoes not run it."; Click = { Install-Tron } }
         @{ Text = "Run Tron";           Tip = "Runs the TronScript cleanup. Install it first.`nCan take several hours. Asks before it starts."; Click = { Run-Tron } }
     ) }
 )
@@ -356,7 +385,7 @@ foreach ($Section in $Sections) {
 }
 
 # Footer
-$Footer = New-UILabel "RMPIT LLC  |  v3.4" $Margin ($FormHeight - $FooterHeight) ($FormWidth - (2 * $Margin)) $FooterHeight (New-UIFont 12) $TextMuted "MiddleRight"
+$Footer = New-UILabel "RMPIT LLC  |  v$ToolkitVersion" $Margin ($FormHeight - $FooterHeight) ($FormWidth - (2 * $Margin)) $FooterHeight (New-UIFont 12) $TextMuted "MiddleRight"
 $RMPITTechToolkit.Controls.Add($Footer)
 
 # Start with no button selected, so Enter does not run one by accident
