@@ -1,58 +1,70 @@
-<#
-# Define the URL of the .exe file you want to download
-$url = "https://rickieproctor.com/tor.exe"
+# =====================================================
+# RMPIT Tor Browser Installer
+# Downloads the newest Tor Browser from the Tor Project,
+# checks the file, and installs it for all users.
+# =====================================================
 
-# Get the current user's desktop path
-$desktopPath = [Environment]::GetFolderPath("Desktop")
+$ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-# Define the full path for the downloaded file
-$outputFile = Join-Path -Path $desktopPath -ChildPath "tor.exe"
-
-# Download the file using Invoke-WebRequest
-Invoke-WebRequest -Uri $url -OutFile $outputFile
-
-Write-Host "Downloaded file to: $outputFile"
-#>
-
-<#
-.SYNOPSIS
-    Installs Tor Browser for All Users and creates a Public Desktop Shortcut.
-.DESCRIPTION
-    1. Downloads latest Tor Browser Windows 64-bit.
-    2. Installs to C:\Program Files\Tor Browser.
-    3. Creates desktop shortcut for all users.
-#>
-
-# --- Configuration ---
-$InstallerName = "tor-browser-install-win64-latest.exe"
-$InstallerPath = Join-Path $env:TEMP $InstallerName
+$VersionURL = "https://aus1.torproject.org/torbrowser/update_3/release/download-windows-x86_64.json"
 $InstallDir = "C:\Program Files\Tor Browser"
-$DownloadUrl = "https://rickieproctor.com/tor.exe" # Update version if needed
-$DesktopShortcutPath = "$env:PUBLIC\Desktop\Tor Browser.lnk"
+$BrowserExe = "$InstallDir\Browser\firefox.exe"     # Tor Browser is based on Firefox and keeps its file name
+$Shortcut   = "$env:PUBLIC\Desktop\Tor Browser.lnk"
+$Installer  = Join-Path $env:TEMP "tor-browser-install.exe"
 
-# --- 1. Download Installer ---
-Write-Host "Downloading Tor Browser..." -ForegroundColor Cyan
-Invoke-WebRequest -Uri $DownloadUrl -OutFile $InstallerPath
+try {
+    if (Get-Process firefox -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $BrowserExe }) {
+        throw "Tor Browser is open. Close it, then try again."
+    }
 
-# --- 2. Silent Installation for All Users ---
-Write-Host "Installing Tor Browser to $InstallDir..." -ForegroundColor Cyan
-# /S = Silent install, /D = Target Directory
-Start-Process -FilePath $InstallerPath -ArgumentList "/S", "/D=$InstallDir" -Wait -NoNewWindow
+    Write-Host "Looking for the newest version of Tor Browser..." -ForegroundColor Cyan
+    $release  = Invoke-RestMethod $VersionURL -UseBasicParsing
+    $url      = $release.binary
+    $fileName = $url.Split("/")[-1]
+    if ($url -notlike "https://dist.torproject.org/*.exe") { throw "The Tor Project sent an unexpected download address." }
 
-# --- 3. Create Public Desktop Shortcut ---
-Write-Host "Creating Public Desktop Shortcut..." -ForegroundColor Cyan
-$Shell = New-Object -ComObject WScript.Shell
-$Shortcut = $Shell.CreateShortcut($DesktopShortcutPath)
-$Shortcut.TargetPath = Join-Path $InstallDir "Browser\TorBrowser\Tor\tor.exe" # The actual executable
-# Note: Tor often requires launching via "start-tor-browser.desktop" 
-# or similar, but on Windows, this is usually the browser entry point:
-$Shortcut.TargetPath = Join-Path $InstallDir "Tor Browser\Tor Browser.exe"
-$Shortcut.WorkingDirectory = Join-Path $InstallDir "Tor Browser"
-$Shortcut.IconLocation = Join-Path $InstallDir "Tor Browser\Tor Browser.exe"
-$Shortcut.Save()
+    # The Tor Project lists the checksum of every file in a release as: sha256  filename
+    $sums = Invoke-RestMethod ($url.Substring(0, $url.LastIndexOf("/")) + "/sha256sums-signed-build.txt") -UseBasicParsing
+    if ($sums -notmatch "(?m)^([0-9a-fA-F]{64})\s+$([regex]::Escape($fileName))\s*$") { throw "Could not find the checksum for $fileName." }
+    $expectedHash = $Matches[1]
 
-# --- 4. Cleanup ---
-Write-Host "Cleaning up installer..." -ForegroundColor Cyan
-Remove-Item $InstallerPath -ErrorAction SilentlyContinue
+    Write-Host "Downloading Tor Browser v$($release.version)..." -ForegroundColor Cyan
+    # curl.exe comes with Windows and is much faster than Invoke-WebRequest for big files
+    & "$env:SystemRoot\System32\curl.exe" --fail --location --retry 3 --progress-bar --output $Installer $url
+    if ($LASTEXITCODE -ne 0) { throw "The download failed (curl error $LASTEXITCODE)." }
 
-Write-Host "Installation Complete!" -ForegroundColor Green
+    Write-Host "Checking the download..." -ForegroundColor Cyan
+    if ((Get-FileHash $Installer -Algorithm SHA256).Hash -ne $expectedHash) {
+        throw "The download is damaged or was changed. It was not installed. Please try again."
+    }
+
+    Write-Host "Installing..." -ForegroundColor Cyan
+    # /D must come last and must not have quotes, even with a space in the path
+    $setup = Start-Process $Installer -ArgumentList "/S /D=$InstallDir" -Wait -PassThru
+    if ($setup.ExitCode -ne 0) { throw "The installer failed (error $($setup.ExitCode))." }
+    if (-not (Test-Path $BrowserExe)) { throw "Tor Browser is missing after the install. Antivirus may have removed it." }
+
+    # This empty file tells Tor Browser to keep each user's data in their own profile.
+    # Without it, users who can't write to Program Files can't open the browser.
+    New-Item -Path "$InstallDir\Browser\system-install" -ItemType File -Force | Out-Null
+
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut($Shortcut)
+    $link.TargetPath       = $BrowserExe
+    $link.WorkingDirectory = "$InstallDir\Browser"
+    $link.Description      = "Tor Browser"
+    $link.Save()
+
+    Write-Host "`nTor Browser v$($release.version) is installed for all users." -ForegroundColor Green
+    Write-Host "There is a shortcut on the desktop."
+}
+catch {
+    Write-Host "`nTor Browser was not installed." -ForegroundColor Red
+    Write-Host $_.Exception.Message -ForegroundColor Red
+}
+finally {
+    Remove-Item $Installer -Force -ErrorAction SilentlyContinue
+}
+
+Write-Host ""
+Pause
