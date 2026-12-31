@@ -247,30 +247,31 @@ Run-RMPITScript "printers.ps1" $ToolsRepo
 # =====================================================
 # User Interface
 # To add a button, add one line to a section below.
+# Tip is the description shown when hovering (`n starts a new line).
 # Sizes and positions are worked out automatically.
 # =====================================================
 
 $Sections = @(
     @{ Title = "Activation"; Buttons = @(
-        @{ Text = "Activate Windows 1"; Tip = "Activate Windows (downloads the latest version)"; Click = { ActivateWindows1 } }
-        @{ Text = "Activate Windows 2"; Tip = "Activate Windows (uses a fixed version)"; Click = { ActivateWindows2 } }
-        @{ Text = "Activate Office";    Tip = "Activate Microsoft Office"; Click = { ActivateOffice } }
+        @{ Text = "Activate Windows 1"; Tip = "Opens the Windows activation menu.`nAlways downloads the latest version."; Click = { ActivateWindows1 } }
+        @{ Text = "Activate Windows 2"; Tip = "Opens the same Windows activation menu.`nUses a fixed version. Try this if option 1 does not work."; Click = { ActivateWindows2 } }
+        @{ Text = "Activate Office";    Tip = "Opens the Microsoft Office activation menu."; Click = { ActivateOffice } }
     ) }
     @{ Title = "Installers"; Buttons = @(
-        @{ Text = "Apps 1";             Tip = "Full app bundle: Chrome, VLC, 7-Zip, Zoom, Acrobat Reader, Office and more"; Click = { apps1 } }
+        @{ Text = "Apps 1";             Tip = "Installs the full set of apps:`nChrome, VLC, 7-Zip, Notepad++, Zoom, Acrobat Reader, Office,`nWinget-AutoUpdate, WiGUI, Open-Shell, RustDesk, WinRAR,`nTelegram, Surfshark, AllDup and Rufus."; Click = { apps1 } }
         # @{ Text = "Apps 2";           Tip = "Extended app bundle"; Click = { apps2 } }
-        @{ Text = "Apps 3";             Tip = "Basic apps: Chrome, WinRAR, VLC, Zoom, Acrobat Reader and Office"; Click = { apps3 } }
-        @{ Text = "Tor Browser";        Tip = "Install The Onion Browser for all users"; Click = { OnionBrowser } }
+        @{ Text = "Apps 3";             Tip = "Installs the basic apps only:`nChrome, WinRAR, VLC, Zoom, Acrobat Reader and Office."; Click = { apps3 } }
+        @{ Text = "Tor Browser";        Tip = "Installs Tor Browser for all users`nand adds a desktop shortcut."; Click = { OnionBrowser } }
     ) }
     @{ Title = "Tools"; Buttons = @(
-        @{ Text = "Chris Titus Tool";   Tip = "Open the Chris Titus Windows Tool"; Click = { CTWT } }
-        @{ Text = "System Maintenance"; Tip = "Restore point, disk clean-up, temp files, recycle bin and network reset"; Click = { SystemMaintenance } }
-        @{ Text = "Time && Auto Arrange"; Tip = "Show seconds on the clock and auto arrange desktop icons"; Click = { time } }
+        @{ Text = "Chris Titus Tool";   Tip = "Opens the Chris Titus Windows Tool`nfor installing apps, tweaks and fixes."; Click = { CTWT } }
+        @{ Text = "System Maintenance"; Tip = "Creates a restore point, runs Disk Clean-up, deletes temp files,`nempties the Recycle Bin and resets the network connection."; Click = { SystemMaintenance } }
+        @{ Text = "Time && Auto Arrange"; Tip = "Shows seconds on the taskbar clock`nand auto arranges the desktop icons.`nRestarts Explorer, so the screen may flicker."; Click = { time } }
     ) }
     @{ Title = "Testing"; Buttons = @(
-        @{ Text = "Install / Update Tron"; Tip = "Download or update TronScript"; Click = { Install-Tron } }
-        @{ Text = "Run Tron";           Tip = "Run TronScript (can take several hours)"; Click = { Run-Tron } }
-        @{ Text = "Install Printer";    Tip = "Add a network printer by IP address"; Click = { printer } }
+        @{ Text = "Install / Update Tron"; Tip = "Downloads TronScript, or replaces it with a fresh copy.`nDoes not run it."; Click = { Install-Tron } }
+        @{ Text = "Run Tron";           Tip = "Runs the TronScript cleanup. Install it first.`nCan take several hours. Asks before it starts."; Click = { Run-Tron } }
+        @{ Text = "Install Printer";    Tip = "Adds a network printer.`nAsks for its IP address, a name and a driver."; Click = { printer } }
     ) }
 )
 
@@ -359,6 +360,9 @@ $RMPITTechToolkit.Controls.Add($Header)
 
 # Section cards
 $ToolTip     = New-Object System.Windows.Forms.ToolTip
+$ToolTip.InitialDelay = 200
+$ToolTip.ReshowDelay  = 100
+$ToolTip.AutoPopDelay = 20000
 $TitleFont   = New-UIFont 18 "Bold"
 $ButtonFont  = New-UIFont 14
 $ButtonWidth = $CardWidth - (2 * $CardPadding)
