@@ -155,6 +155,18 @@ function time {
 Run-RMPITScript "time.ps1" $ToolsRepo
 }
 
+# PC Info Report
+# Saves the PC's details to a text file
+function PCInfo {
+Run-RMPITScript "PCInfo.ps1" $ToolsRepo
+}
+
+# Windows Repair
+# Runs DISM and SFC
+function WindowsRepair {
+Run-RMPITScript "WindowsRepair.ps1" $ToolsRepo
+}
+
 
 #endregion
 
@@ -255,6 +267,8 @@ $Sections = @(
         @{ Text = "Tor Browser";        Tip = "Installs Tor Browser for all users`nand adds a desktop shortcut."; Click = { OnionBrowser } }
     ) }
     @{ Title = "Tools"; Buttons = @(
+        @{ Text = "PC Info Report";     Tip = "Saves this PC's model, serial number, Windows version,`nactivation, memory, drive health and network details to a file.`nChanges nothing on the PC."; Click = { PCInfo } }
+        @{ Text = "Windows Repair";     Tip = "Repairs damaged Windows system files (DISM and SFC).`nNeeds internet. Can take 30 minutes or more."; Click = { WindowsRepair } }
         @{ Text = "Chris Titus Tool";   Tip = "Opens the Chris Titus Windows Tool`nfor installing apps, tweaks and fixes."; Click = { CTWT } }
         @{ Text = "System Maintenance"; Tip = "Creates a restore point, runs Disk Clean-up, deletes temp files,`nempties the Recycle Bin and resets the network connection."; Click = { SystemMaintenance } }
         @{ Text = "Time && Auto Arrange"; Tip = "Shows seconds on the taskbar clock`nand auto arranges the desktop icons.`nRestarts Explorer, so the screen may flicker."; Click = { time } }
