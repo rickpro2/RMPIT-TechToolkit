@@ -171,57 +171,10 @@ Run-RMPITScript "WindowsRepair.ps1" $ToolsRepo
 #endregion
 
 #region Tron
- # Install / Update Tronn Script
+# Install / Update Tron Script
 function Install-Tron {
-
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-
-    $BaseDir = "C:\ProgramData\RMPIT"
-    $TronDir = "$BaseDir\tron"
-    $ZipPath = "$env:TEMP\tron.zip"
-    $TronURL = "https://www.rickieproctor.com/Tronv12_0_8.zip"
-
-    try {
-        Invoke-WebRequest $TronURL -OutFile $ZipPath -UseBasicParsing
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("Failed to download Tron.","Error")
-        return
-    }
-
-    # Remove old version
-    if (Test-Path $TronDir) {
-        Remove-Item $TronDir -Recurse -Force
-    }
-
-    # Extract
-    try {
-        Expand-Archive -Path $ZipPath -DestinationPath $BaseDir -Force
-    }
-    catch {
-        [System.Windows.Forms.MessageBox]::Show("Extraction failed.","Error")
-        return
-    }
-
-    # Get newest extracted folder
-    $Extracted = Get-ChildItem $BaseDir -Directory |
-        Sort-Object LastWriteTime -Descending |
-        Select-Object -First 1
-
-    if (!$Extracted) {
-        [System.Windows.Forms.MessageBox]::Show("Tron folder not found.","Error")
-        return
-    }
-
-    Rename-Item $Extracted.FullName $TronDir -Force
-
-    Remove-Item $ZipPath -Force -ErrorAction SilentlyContinue
-
-    [System.Windows.Forms.MessageBox]::Show("Tron installed/updated successfully.","Done")
+Run-RMPITScript "tron.ps1" $AppsRepo
 }
-
-
-
 
 # Run  Script
 function Run-Tron {
@@ -235,7 +188,7 @@ function Run-Tron {
     }
 
     $result = [System.Windows.Forms.MessageBox]::Show(
-        "TronScript can take several hours to complete.`n`nContinue?",
+        "Restart the PC before running Tron, so pending updates can finish.`n`nTronScript can take several hours to complete.`n`nContinue?",
         "Run TronScript",
         [System.Windows.Forms.MessageBoxButtons]::YesNo,
         [System.Windows.Forms.MessageBoxIcon]::Warning
@@ -274,7 +227,7 @@ $Sections = @(
         @{ Text = "Time && Auto Arrange"; Tip = "Shows seconds on the taskbar clock`nand auto arranges the desktop icons.`nRestarts Explorer, so the screen may flicker."; Click = { time } }
     ) }
     @{ Title = "Testing"; Buttons = @(
-        @{ Text = "Install / Update Tron"; Tip = "Downloads TronScript, or replaces it with a fresh copy.`nDoes not run it."; Click = { Install-Tron } }
+        @{ Text = "Install / Update Tron"; Tip = "Downloads the newest TronScript from its official site (about 430 MB).`nDoes not run it."; Click = { Install-Tron } }
         @{ Text = "Run Tron";           Tip = "Runs the TronScript cleanup. Install it first.`nCan take several hours. Asks before it starts."; Click = { Run-Tron } }
     ) }
 )
