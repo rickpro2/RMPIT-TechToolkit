@@ -123,6 +123,15 @@ RMPIT-TechToolkit
 2. In `Launcher/RMPIT-Launcher.ps1`, add a function that runs it, like the ones already there.
 3. Add one line to `$Sections` in the same file. The layout adjusts itself.
 
+**Test a branch before merging**
+
+Put the branch name in the first line, then run both lines in PowerShell. Every button uses that branch, and the toolkit shows **TEST MODE** at the bottom. Close PowerShell to go back to normal.
+
+```powershell
+$env:RMPIT_BRANCH = "your-branch-name"
+irm "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/$env:RMPIT_BRANCH/Launcher/RMPIT-Launcher.ps1" | iex
+```
+
 **Release a new version**
 
 1. Change the number in `version.txt`, in `$ToolkitVersion` in the launcher, and at the top of this page.

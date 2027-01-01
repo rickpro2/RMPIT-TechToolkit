@@ -16,6 +16,7 @@ Version numbers look like **4.1.2**:
 - **Windows Repair:** repairs Windows system files with DISM and SFC.
 - Descriptions when you hover over a button.
 - A version number, `version.txt` and an update check when the toolkit opens.
+- A test mode for trying a branch before it goes live.
 - This changelog.
 
 ### Changed

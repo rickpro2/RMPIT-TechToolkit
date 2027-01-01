@@ -18,7 +18,11 @@ Add-Type -AssemblyName System.Windows.Forms
 # =====================================================
 
 $ToolkitVersion = "4.0.0"
-$ToolkitRoot    = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main"
+
+# Normally everything comes from main. To test another branch before merging it,
+# set $env:RMPIT_BRANCH to its name before opening the toolkit.
+$ToolkitBranch  = if ($env:RMPIT_BRANCH) { $env:RMPIT_BRANCH } else { "main" }
+$ToolkitRoot    = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/$ToolkitBranch"
 
 # If GitHub has a newer version, open that one instead of this copy.
 # RMPIT_UPDATED makes sure this happens only once.
@@ -119,7 +123,7 @@ switch ($Extension) {
 # GitHub Script Locations
 # =====================================================
 
-$ScriptsRoot = "https://raw.githubusercontent.com/rickpro2/RMPIT-TechToolkit/main/Scripts"
+$ScriptsRoot = "$ToolkitRoot/Scripts"
 
 $ActivationRepo = "$ScriptsRoot/Activation"
 $AppsRepo       = "$ScriptsRoot/Installers"
@@ -385,7 +389,9 @@ foreach ($Section in $Sections) {
 }
 
 # Footer
-$Footer = New-UILabel "RMPIT LLC  |  v$ToolkitVersion" $Margin ($FormHeight - $FooterHeight) ($FormWidth - (2 * $Margin)) $FooterHeight (New-UIFont 12) $TextMuted "MiddleRight"
+$VersionText = "RMPIT LLC  |  v$ToolkitVersion"
+if ($ToolkitBranch -ne "main") { $VersionText = "TEST MODE: $ToolkitBranch  |  v$ToolkitVersion" }
+$Footer = New-UILabel $VersionText $Margin ($FormHeight - $FooterHeight) ($FormWidth - (2 * $Margin)) $FooterHeight (New-UIFont 12) $TextMuted "MiddleRight"
 $RMPITTechToolkit.Controls.Add($Footer)
 
 # Start with no button selected, so Enter does not run one by accident
